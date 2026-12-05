@@ -1,22 +1,4 @@
 :root {
-  --bg: #f2eee5;
-  --surface: #fbf9f4;
-  --ink: #161615;
-  --ink-muted: #5c5952;
-  --border: #161615;
-  --border-soft: rgba(22, 22, 21, 0.16);
-  --accent: #d1341f;
-  --gold: #b8860b;
-  --status-ok: #1b6b3a;
-  --btn-bg: #161615;
-  --btn-ink: #fbf9f4;
-  --log-bg: #efeae0;
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-html[data-theme="dark"] {
   --bg: #111110;
   --surface: #181816;
   --ink: #ede9df;
@@ -29,6 +11,9 @@ html[data-theme="dark"] {
   --btn-bg: #ede9df;
   --btn-ink: #111110;
   --log-bg: #1f1f1c;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 *,

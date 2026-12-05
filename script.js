@@ -13,27 +13,393 @@
   const stampDate = document.getElementById("stamp-date");
   const footerNote = document.getElementById("footer-note");
 
-  // Theme
-  const applyTheme = (theme) => {
-    if (theme === "dark") {
-      html.setAttribute("data-theme", "dark");
-      themeToggle.textContent = "Denní tisk";
-      themeToggle.setAttribute("aria-pressed", "true");
-    } else {
-      html.removeAttribute("data-theme");
-      themeToggle.textContent = "Noční šichta";
-      themeToggle.setAttribute("aria-pressed", "false");
+  // 20 color themes (default: dark mode, next: light mode, plus 18 more)
+  const themes = [
+    {
+      name: "Tma jak v pytli",
+      log: "Výchozí tma. Šetříme oči i noční elektřinu.",
+      vars: {
+        "--bg": "#111110",
+        "--surface": "#181816",
+        "--ink": "#ede9df",
+        "--ink-muted": "#9a9488",
+        "--border": "#ede9df",
+        "--border-soft": "rgba(237, 233, 223, 0.18)",
+        "--accent": "#ef4d36",
+        "--gold": "#e0b341",
+        "--status-ok": "#46b56f",
+        "--btn-bg": "#ede9df",
+        "--btn-ink": "#111110",
+        "--log-bg": "#1f1f1c",
+      },
+    },
+    {
+      name: "Oslnění v 6 ráno",
+      log: "Světlý režim. Omlouvám se vašim zorničkám.",
+      vars: {
+        "--bg": "#f2eee5",
+        "--surface": "#fbf9f4",
+        "--ink": "#161615",
+        "--ink-muted": "#5c5952",
+        "--border": "#161615",
+        "--border-soft": "rgba(22, 22, 21, 0.16)",
+        "--accent": "#d1341f",
+        "--gold": "#b8860b",
+        "--status-ok": "#1b6b3a",
+        "--btn-bg": "#161615",
+        "--btn-ink": "#fbf9f4",
+        "--log-bg": "#efeae0",
+      },
+    },
+    {
+      name: "Modrá smrt (BSOD)",
+      log: "Nic nespadlo. Jen nostalgie po Windows 98.",
+      vars: {
+        "--bg": "#002299",
+        "--surface": "#0030c8",
+        "--ink": "#ffffff",
+        "--ink-muted": "#c2d4ff",
+        "--border": "#ffffff",
+        "--border-soft": "rgba(255, 255, 255, 0.25)",
+        "--accent": "#ffe600",
+        "--gold": "#ffe600",
+        "--status-ok": "#7cffb2",
+        "--btn-bg": "#ffffff",
+        "--btn-ink": "#002299",
+        "--log-bg": "#0026a8",
+      },
+    },
+    {
+      name: "Matrix z roku 1999",
+      log: "Jste v Matrixu. Pořád je to moje doména.",
+      vars: {
+        "--bg": "#050f07",
+        "--surface": "#091b0c",
+        "--ink": "#5cff7a",
+        "--ink-muted": "#3aa64f",
+        "--border": "#5cff7a",
+        "--border-soft": "rgba(92, 255, 122, 0.22)",
+        "--accent": "#b8ff9e",
+        "--gold": "#e4ff66",
+        "--status-ok": "#5cff7a",
+        "--btn-bg": "#5cff7a",
+        "--btn-ink": "#050f07",
+        "--log-bg": "#061409",
+      },
+    },
+    {
+      name: "Jantarový terminál",
+      log: "Rok 1983 volal. Chce svůj monitor zpátky.",
+      vars: {
+        "--bg": "#120b03",
+        "--surface": "#1c1206",
+        "--ink": "#ffb347",
+        "--ink-muted": "#b87a28",
+        "--border": "#ffb347",
+        "--border-soft": "rgba(255, 179, 71, 0.22)",
+        "--accent": "#ffd275",
+        "--gold": "#ffe599",
+        "--status-ok": "#90be6d",
+        "--btn-bg": "#ffb347",
+        "--btn-ink": "#120b03",
+        "--log-bg": "#150d04",
+      },
+    },
+    {
+      name: "Pondělní espresso",
+      log: "Silné kafe bez cukru a bez zbytečného JavaScriptu.",
+      vars: {
+        "--bg": "#1a1310",
+        "--surface": "#251b16",
+        "--ink": "#f2e5d5",
+        "--ink-muted": "#ad9884",
+        "--border": "#e5cdb4",
+        "--border-soft": "rgba(229, 205, 180, 0.2)",
+        "--accent": "#df8444",
+        "--gold": "#e9b44c",
+        "--status-ok": "#6ab06e",
+        "--btn-bg": "#f2e5d5",
+        "--btn-ink": "#1a1310",
+        "--log-bg": "#1e1512",
+      },
+    },
+    {
+      name: "Rozlité matcha",
+      log: "Zdravý životní styl. Aspoň v prohlížeči.",
+      vars: {
+        "--bg": "#e1ecdc",
+        "--surface": "#f3f8f0",
+        "--ink": "#162b1b",
+        "--ink-muted": "#4b6750",
+        "--border": "#162b1b",
+        "--border-soft": "rgba(22, 43, 27, 0.18)",
+        "--accent": "#2d7a36",
+        "--gold": "#a87e0c",
+        "--status-ok": "#2d7a36",
+        "--btn-bg": "#162b1b",
+        "--btn-ink": "#f3f8f0",
+        "--log-bg": "#e6efe1",
+      },
+    },
+    {
+      name: "Účtenka ze sámošky",
+      log: "Mezisoučet: 0 Kč. Rohlíky došly, doména zůstává.",
+      vars: {
+        "--bg": "#e8eaec",
+        "--surface": "#fcfcfc",
+        "--ink": "#202428",
+        "--ink-muted": "#616870",
+        "--border": "#202428",
+        "--border-soft": "rgba(32, 36, 40, 0.18)",
+        "--accent": "#c82333",
+        "--gold": "#a87900",
+        "--status-ok": "#1e7e34",
+        "--btn-bg": "#202428",
+        "--btn-ink": "#fcfcfc",
+        "--log-bg": "#f1f2f4",
+      },
+    },
+    {
+      name: "Žlutý lepík",
+      log: "Nalepeno na monitor, abyste nezapomněli, čí to je.",
+      vars: {
+        "--bg": "#f7ea8b",
+        "--surface": "#fff4a8",
+        "--ink": "#1b190c",
+        "--ink-muted": "#5c562c",
+        "--border": "#1b190c",
+        "--border-soft": "rgba(27, 25, 12, 0.18)",
+        "--accent": "#c92a2a",
+        "--gold": "#9a6700",
+        "--status-ok": "#1e7035",
+        "--btn-bg": "#1b190c",
+        "--btn-ink": "#fff4a8",
+        "--log-bg": "#f5e784",
+      },
+    },
+    {
+      name: "Jahodová žvýkačka",
+      log: "Trochu cukru do toho suchého úřadování.",
+      vars: {
+        "--bg": "#ffd9e6",
+        "--surface": "#fff1f6",
+        "--ink": "#380d1e",
+        "--ink-muted": "#7d3d56",
+        "--border": "#380d1e",
+        "--border-soft": "rgba(56, 13, 30, 0.18)",
+        "--accent": "#d61f69",
+        "--gold": "#a86b00",
+        "--status-ok": "#1d7a47",
+        "--btn-bg": "#380d1e",
+        "--btn-ink": "#fff1f6",
+        "--log-bg": "#ffe4ee",
+      },
+    },
+    {
+      name: "Půlnoční fialka",
+      log: "Fialová, ale bez korporátního kýče.",
+      vars: {
+        "--bg": "#150f24",
+        "--surface": "#201736",
+        "--ink": "#efe8ff",
+        "--ink-muted": "#a596c9",
+        "--border": "#e1d4ff",
+        "--border-soft": "rgba(225, 212, 255, 0.2)",
+        "--accent": "#ff6b8b",
+        "--gold": "#f4c55b",
+        "--status-ok": "#5ce09e",
+        "--btn-bg": "#efe8ff",
+        "--btn-ink": "#150f24",
+        "--log-bg": "#19122b",
+      },
+    },
+    {
+      name: "Požární poplach",
+      log: "Klid, nic nehoří. Jen testujeme vaši odvahu.",
+      vars: {
+        "--bg": "#9e1414",
+        "--surface": "#bf1b1b",
+        "--ink": "#ffffff",
+        "--ink-muted": "#ffd0d0",
+        "--border": "#ffffff",
+        "--border-soft": "rgba(255, 255, 255, 0.24)",
+        "--accent": "#ffea38",
+        "--gold": "#ffea38",
+        "--status-ok": "#9effa9",
+        "--btn-bg": "#ffffff",
+        "--btn-ink": "#9e1414",
+        "--log-bg": "#a81616",
+      },
+    },
+    {
+      name: "Listopadová mlha",
+      log: "Šedivo jako venku, ale DNS pořád drží.",
+      vars: {
+        "--bg": "#d6dde6",
+        "--surface": "#edf1f5",
+        "--ink": "#18222d",
+        "--ink-muted": "#4f5f70",
+        "--border": "#18222d",
+        "--border-soft": "rgba(24, 34, 45, 0.18)",
+        "--accent": "#1d4ed8",
+        "--gold": "#a87900",
+        "--status-ok": "#157a49",
+        "--btn-bg": "#18222d",
+        "--btn-ink": "#edf1f5",
+        "--log-bg": "#e0e6ee",
+      },
+    },
+    {
+      name: "Šmoulí zmrzlina",
+      log: "Trochu dětská, ale překvapivě čitelná.",
+      vars: {
+        "--bg": "#d3f0ff",
+        "--surface": "#effaff",
+        "--ink": "#092544",
+        "--ink-muted": "#3a5e82",
+        "--border": "#092544",
+        "--border-soft": "rgba(9, 37, 68, 0.18)",
+        "--accent": "#0284c7",
+        "--gold": "#b4690e",
+        "--status-ok": "#0f7a55",
+        "--btn-bg": "#092544",
+        "--btn-ink": "#effaff",
+        "--log-bg": "#dff4ff",
+      },
+    },
+    {
+      name: "Kancelářský šanon",
+      log: "Založeno v archivu mezi fakturami z roku 2019.",
+      vars: {
+        "--bg": "#d5c0a1",
+        "--surface": "#e8dac3",
+        "--ink": "#291e14",
+        "--ink-muted": "#665240",
+        "--border": "#291e14",
+        "--border-soft": "rgba(41, 30, 20, 0.18)",
+        "--accent": "#b32419",
+        "--gold": "#8c6200",
+        "--status-ok": "#256835",
+        "--btn-bg": "#291e14",
+        "--btn-ink": "#e8dac3",
+        "--log-bg": "#decbb0",
+      },
+    },
+    {
+      name: "Krvavý pomeranč",
+      log: "Citrusová energie pro pozdní noční nasazení.",
+      vars: {
+        "--bg": "#160d0a",
+        "--surface": "#241510",
+        "--ink": "#ffe8dc",
+        "--ink-muted": "#c29988",
+        "--border": "#ffd2bc",
+        "--border-soft": "rgba(255, 210, 188, 0.2)",
+        "--accent": "#ff6229",
+        "--gold": "#ffbe42",
+        "--status-ok": "#5ad185",
+        "--btn-bg": "#ffe8dc",
+        "--btn-ink": "#160d0a",
+        "--log-bg": "#1b100c",
+      },
+    },
+    {
+      name: "Banánová republika",
+      log: "Nepřehlédnutelné. Stejně jako tahle doména.",
+      vars: {
+        "--bg": "#f2cf3f",
+        "--surface": "#fae16b",
+        "--ink": "#141208",
+        "--ink-muted": "#524a1b",
+        "--border": "#141208",
+        "--border-soft": "rgba(20, 18, 8, 0.18)",
+        "--accent": "#b91c1c",
+        "--gold": "#7d5100",
+        "--status-ok": "#166534",
+        "--btn-bg": "#141208",
+        "--btn-ink": "#fae16b",
+        "--log-bg": "#f5d751",
+      },
+    },
+    {
+      name: "Hlídka v ponorce",
+      log: "Hloubka 400 metrů. Periskop hlásí: pořád moje.",
+      vars: {
+        "--bg": "#08191c",
+        "--surface": "#0e272c",
+        "--ink": "#daf4df",
+        "--ink-muted": "#87b0a7",
+        "--border": "#bce8d6",
+        "--border-soft": "rgba(188, 232, 214, 0.2)",
+        "--accent": "#ff6b6b",
+        "--gold": "#f4c95d",
+        "--status-ok": "#52d69a",
+        "--btn-bg": "#daf4df",
+        "--btn-ink": "#08191c",
+        "--log-bg": "#0b1f23",
+      },
+    },
+    {
+      name: "Němý film 1924",
+      log: "Žádné odstíny šedi. Čistý kontrast.",
+      vars: {
+        "--bg": "#000000",
+        "--surface": "#000000",
+        "--ink": "#ffffff",
+        "--ink-muted": "#c8c8c8",
+        "--border": "#ffffff",
+        "--border-soft": "rgba(255, 255, 255, 0.3)",
+        "--accent": "#ffffff",
+        "--gold": "#ffffff",
+        "--status-ok": "#ffffff",
+        "--btn-bg": "#ffffff",
+        "--btn-ink": "#000000",
+        "--log-bg": "#0f0f0f",
+      },
+    },
+    {
+      name: "Inženýrská modř",
+      log: "Technický výkres domény v měřítku 1:1.",
+      vars: {
+        "--bg": "#0c2b52",
+        "--surface": "#123a6b",
+        "--ink": "#eef6ff",
+        "--ink-muted": "#a7c4e8",
+        "--border": "#eef6ff",
+        "--border-soft": "rgba(238, 246, 255, 0.24)",
+        "--accent": "#ffd166",
+        "--gold": "#ffd166",
+        "--status-ok": "#6ee7b7",
+        "--btn-bg": "#eef6ff",
+        "--btn-ink": "#0c2b52",
+        "--log-bg": "#0d315c",
+      },
+    },
+  ];
+
+  let themeIndex = 0;
+  const savedIndex = Number.parseInt(localStorage.getItem("mtd-theme-idx") || "", 10);
+  if (!Number.isNaN(savedIndex) && savedIndex >= 0 && savedIndex < themes.length) {
+    themeIndex = savedIndex;
+  }
+
+  const applyTheme = (idx, announce = false) => {
+    const theme = themes[idx];
+    Object.entries(theme.vars).forEach(([key, value]) => {
+      html.style.setProperty(key, value);
+    });
+    themeToggle.textContent = `${theme.name} · ${idx + 1}/${themes.length}`;
+    if (announce) {
+      statusText.textContent = `Režim „${theme.name}“: ${theme.log}`;
     }
   };
 
-  if (localStorage.getItem("mtd-theme") === "dark") {
-    applyTheme("dark");
-  }
+  applyTheme(themeIndex, false);
 
   themeToggle.addEventListener("click", () => {
-    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    localStorage.setItem("mtd-theme", next);
-    applyTheme(next);
+    themeIndex = (themeIndex + 1) % themes.length;
+    localStorage.setItem("mtd-theme-idx", String(themeIndex));
+    applyTheme(themeIndex, true);
   });
 
   // Helpers
