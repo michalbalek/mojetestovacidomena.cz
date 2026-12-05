@@ -131,6 +131,24 @@ body.tilted {
   transform: rotate(180deg);
 }
 
+.sheet.is-blurry {
+  filter: blur(1.2px);
+}
+
+.sheet.is-tiny {
+  transform: scale(0.86);
+}
+
+.sheet.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.sheet.is-alarm {
+  border-color: var(--accent);
+  box-shadow: 6px 6px 0 var(--accent);
+  animation: sheet-shake 0.32s ease;
+}
+
 .sheet.vip-certified {
   border-color: var(--gold);
   box-shadow: 6px 6px 0 var(--gold);

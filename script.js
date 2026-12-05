@@ -105,9 +105,45 @@
       log: "10× ověřeno! Jste oficiální vrchní auditor této domény.",
       gold: true,
       lead: "Úředně potvrzeno desetkrát. Teď už tomu musíte věřit.",
-      footer: "Neprodávám. A vrchní auditor má kafe zdarma.",
+      footer: "Vrchní auditor má výjimku: pořád není na prodej.",
       btn: "Auditovat znovu",
     },
+    {
+      stamp: "POŘÁD MOJE",
+      log: "Vy už tu pracujete na plný úvazek, ne?",
+    },
+    {
+      stamp: "NEUNAVNÝ",
+      log: "Klidně klikejte dál. Elektřinu platíte vy.",
+      shake: true,
+    },
+    {
+      stamp: "TŘINÁCTKA",
+      log: "Třinácté ověření. Žádná kletba, doména pořád drží.",
+    },
+    {
+      stamp: "404: KONEC",
+      log: "Docházejí mi vtipné hlášky. Doména ale ne.",
+      btn: "Ještě jednou?",
+    },
+    {
+      stamp: "MEDAILE [🏅]",
+      log: "15×! Tady máte oficiální medaili z čistého Unicode.",
+      headline: "Ano, fakt.\nPořád moje.",
+      shake: true,
+    },
+    {
+      stamp: "LEGENDÁRNÍ",
+      log: "16×! Od teď jste čestný spolumajitel pocitu, že to funguje.",
+      btn: "Ověřovat do nekonečna",
+    },
+  ];
+
+  const bonusVerifyLogs = [
+    "Pořád moje. A myš už prosí o dovolenou.",
+    "Kontrolováno znovu. Ani teď ji nikdo neukradl.",
+    "Stále moje. Jestli čekáte slevový kód, tak tady není.",
+    "Potvrzeno. Server už si vás píše do památníčku.",
   ];
 
   let verifyTimer = null;
@@ -152,8 +188,9 @@
           sheet.classList.add("vip-certified");
         }
       } else {
+        const bonusLine = bonusVerifyLogs[(verifyCount - verifyStages.length - 1) % bonusVerifyLogs.length];
         stampLabel.textContent = `${verifyCount}× MOJE`;
-        statusText.textContent = `Audit č. ${verifyCount}: pořád moje. Vytrvalost se cení.`;
+        statusText.textContent = `Audit č. ${verifyCount}: ${bonusLine}`;
       }
     }, 320);
   });
@@ -161,11 +198,15 @@
   // "Do not press" escalating chaos
   const reactions = [
     { btn: "Říkal jsem nemačkat", log: "Nic nevybuchlo. Škoda?" },
-    { btn: "Fakt tu nic není", log: "Žádný skrytý ceník ani newsletter." },
+    { btn: "Fakt tu nic není", log: "Žádný skrytý ceník ani vyskakovací sleva." },
     { btn: "Nakřivit web", log: "Tímhle tempem prošoupete myš." },
-    { btn: "Otočit vzhůru nohama", log: "Tak tady to máte křivě.", tilt: true },
-    { btn: "Prosím spravit", log: "Doufám, že umíte číst hlavou dolů.", tilt: false, upsideDown: true },
-    { btn: "Nemačkat", log: "Srovnáno. A teď na to prosím nesahejte.", upsideDown: false },
+    { btn: "Trochu rozmazat", log: "Tak tady to máte křivě. Spokojenost?", tilt: true },
+    { btn: "Zmenšit kartu", log: "Trochu jsem vám zamlžil brýle.", tilt: false, blurry: true },
+    { btn: "Otočit vzhůru nohama", log: "Šetříme pixely. Za chvíli z toho bude jen tečka.", blurry: false, tiny: true },
+    { btn: "Přehodit zrcadlově", log: "Doufám, že umíte číst hlavou dolů.", tiny: false, upsideDown: true },
+    { btn: "Spustit poplach", log: "Zrcadlový režim pro pokročilé.", upsideDown: false, mirrored: true },
+    { btn: "Srovnat všechno", log: "POPLACH: Nalezen podezřele zvědavý návštěvník!", mirrored: false, alarm: true },
+    { btn: "Nemačkat", log: "Všechno zase v rovině. A teď na to prosím nesahejte.", alarm: false },
   ];
 
   let pressIndex = 0;
@@ -175,17 +216,12 @@
     statusText.textContent = step.log;
     dontPressBtn.textContent = step.btn;
 
-    if (step.tilt === true) {
-      document.body.classList.add("tilted");
-    } else if (step.tilt === false) {
-      document.body.classList.remove("tilted");
-    }
-
-    if (step.upsideDown === true) {
-      sheet.classList.add("upside-down");
-    } else if (step.upsideDown === false) {
-      sheet.classList.remove("upside-down");
-    }
+    document.body.classList.toggle("tilted", Boolean(step.tilt));
+    sheet.classList.toggle("is-blurry", Boolean(step.blurry));
+    sheet.classList.toggle("is-tiny", Boolean(step.tiny));
+    sheet.classList.toggle("upside-down", Boolean(step.upsideDown));
+    sheet.classList.toggle("is-mirrored", Boolean(step.mirrored));
+    sheet.classList.toggle("is-alarm", Boolean(step.alarm));
 
     pressIndex = (pressIndex + 1) % reactions.length;
   });
