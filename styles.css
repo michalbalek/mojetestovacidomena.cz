@@ -6,6 +6,7 @@
   --border: #161615;
   --border-soft: rgba(22, 22, 21, 0.16);
   --accent: #d1341f;
+  --gold: #b8860b;
   --status-ok: #1b6b3a;
   --btn-bg: #161615;
   --btn-ink: #fbf9f4;
@@ -23,6 +24,7 @@ html[data-theme="dark"] {
   --border: #ede9df;
   --border-soft: rgba(237, 233, 223, 0.18);
   --accent: #ef4d36;
+  --gold: #e0b341;
   --status-ok: #46b56f;
   --btn-bg: #ede9df;
   --btn-ink: #111110;
@@ -55,7 +57,7 @@ body {
 }
 
 body.tilted {
-  transform: rotate(-0.6deg);
+  transform: rotate(-1.2deg);
 }
 
 .page {
@@ -81,8 +83,15 @@ body.tilted {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  font-family: inherit;
+  font-size: inherit;
   font-weight: 600;
   letter-spacing: -0.01em;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 .status-dot {
@@ -115,6 +124,27 @@ body.tilted {
   border: 1.5px solid var(--border);
   box-shadow: 6px 6px 0 var(--border);
   position: relative;
+  transition: transform 0.35s cubic-bezier(0.2, 1.15, 0.4, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sheet.upside-down {
+  transform: rotate(180deg);
+}
+
+.sheet.vip-certified {
+  border-color: var(--gold);
+  box-shadow: 6px 6px 0 var(--gold);
+}
+
+.sheet.is-shaking {
+  animation: sheet-shake 0.32s ease;
+}
+
+@keyframes sheet-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-0.4deg); }
+  50% { transform: translateX(5px) rotate(0.4deg); }
+  75% { transform: translateX(-3px); }
 }
 
 /* Hero */
@@ -131,6 +161,8 @@ body.tilted {
   line-height: 0.98;
   letter-spacing: -0.035em;
   max-width: 12ch;
+  cursor: pointer;
+  user-select: none;
 }
 
 .lead {
@@ -144,6 +176,7 @@ body.tilted {
   position: absolute;
   top: 2rem;
   right: 1.75rem;
+  background: transparent;
   border: 3px solid var(--accent);
   color: var(--accent);
   padding: 0.35rem 0.7rem;
@@ -153,10 +186,10 @@ body.tilted {
   line-height: 1.1;
   letter-spacing: 0.06em;
   transform: rotate(-7deg) scale(1);
-  opacity: 0.9;
+  opacity: 0.92;
   user-select: none;
-  pointer-events: none;
-  transition: transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.18s ease;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1), border-color 0.2s ease, color 0.2s ease;
 }
 
 .stamp span {
@@ -168,12 +201,17 @@ body.tilted {
   display: block;
   margin-top: 0.15rem;
   font-size: 0.625rem;
-  border-top: 1px solid var(--accent);
+  border-top: 1px solid currentColor;
   padding-top: 0.15rem;
 }
 
 .stamp.is-slamming {
-  transform: rotate(-9deg) scale(1.16);
+  transform: rotate(-10deg) scale(1.18);
+}
+
+.stamp.is-gold {
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 /* Buttons */
@@ -231,7 +269,8 @@ body.tilted {
 .btn-primary:focus-visible,
 .btn-secondary:focus-visible,
 .btn-ghost:focus-visible,
-.ping-btn:focus-visible {
+.domain-id:focus-visible,
+.stamp:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -255,29 +294,9 @@ body.tilted {
 
 /* Footer */
 .footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--ink-muted);
-}
-
-.ping-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.ping-btn:hover {
-  color: var(--accent);
 }
 
 /* Mobile */
@@ -309,5 +328,6 @@ body.tilted {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

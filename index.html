@@ -14,27 +14,27 @@
 <body>
   <div class="page">
     <header class="topbar">
-      <div class="domain-id">
+      <button id="domain-btn" class="domain-id" type="button" title="Stav domény">
         <span class="status-dot" aria-hidden="true"></span>
         <span>mojetestovacidomena.cz</span>
-      </div>
+      </button>
       <button id="theme-toggle" class="btn-ghost" type="button" aria-pressed="false">
         Noční šichta
       </button>
     </header>
 
-    <main class="sheet">
+    <main id="sheet" class="sheet">
       <section class="hero" aria-labelledby="main-heading">
-        <div id="stamp" class="stamp" aria-hidden="true">
-          <span>100% MOJE</span>
+        <button id="stamp" class="stamp" type="button" title="Úřední razítko">
+          <span id="stamp-label">100% MOJE</span>
           <small id="stamp-date">OVĚŘENO</small>
-        </div>
+        </button>
 
         <h1 id="main-heading" class="headline">
           Ano, je to<br>moje doména.
         </h1>
 
-        <p class="lead">
+        <p id="lead" class="lead">
           Zatím tu nic jiného není. Ale DNS funguje.
         </p>
 
@@ -55,8 +55,7 @@
     </main>
 
     <footer class="footer">
-      <span>Neprodávám (leda za hodně dobré kafe).</span>
-      <button id="ping-btn" class="ping-btn" type="button">Ping?</button>
+      <span id="footer-note">Neprodávám (leda za hodně dobré kafe).</span>
     </footer>
   </div>
 
